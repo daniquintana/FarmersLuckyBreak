@@ -5,10 +5,17 @@
 </p>
 
 <p align="center">
+  <img alt="Version 0.1.0-beta.1" src="https://img.shields.io/badge/version-0.1.0--beta.1-e0a526?style=flat-square">
   <img alt="Stardew Valley 1.6" src="https://img.shields.io/badge/Stardew%20Valley-1.6-5a8f3d?style=flat-square">
   <img alt="SMAPI 4" src="https://img.shields.io/badge/SMAPI-4.0%2B-3b82c4?style=flat-square">
-  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-e0a526?style=flat-square">
 </p>
+
+| | |
+| --- | --- |
+| **Current version** | 0.1.0-beta.1 |
+| **Nexus Mods** | Coming soon |
+| **Requires** | [SMAPI](https://smapi.io/) |
+| **Optional** | [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) |
 
 ---
 
@@ -16,30 +23,53 @@
 
 Farmer's Lucky Break is a gameplay mod for [Stardew Valley](https://www.stardewvalley.net/). While you have a **timed quest** active, it gently raises the odds of getting what that quest asks for, and **only then**.
 
-- 📋 **Help Wanted board** quests
-- 🏘️ **Town board** special orders
-- 🪙 **Mr. Qi's** special orders
-
 No quest, no boost. Story quests are never touched. Nothing is ever guaranteed, so the boosts nudge your odds and never replace the grind. The goal is to make perfecting the game a little kinder.
 
-When a boost turns on, you get a small pop-up in the corner of your screen so you know it's active.
+When a boost turns on, a small pop-up appears in the corner of your screen so you know it's active.
 
-## 🎣 What gets a boost
+If two active quests would change the same chance, the stronger one applies and the boosts never stack.
 
-Depending on the quest, the boost can apply to things like:
+## 📋 Quests that get a boost
 
-- fishing
-- gems from mine stones
-- monsters you were asked to hunt
-- wood
-- foraging
-- crops
-- trash cans
-- a few rare drops from ghosts, slimes, bugs and artifact spots
+### 🏘️ Town board special orders
 
-Only quests that ask you to collect, kill, harvest or fish something get a boost. If two active quests would change the same chance, the stronger one applies and the boosts never stack.
+| Quest | What gets a boost |
+| --- | --- |
+| Juicy Bugs Wanted! | Bug meat from bugs |
+| A Curious Substance | Ectoplasm from ghosts |
+| Prismatic Jelly | Prismatic slimes in the Mines |
+| Community Cleanup | Finding items in trash cans |
+| Gifts for George | Foraging |
+| Rock Rejuvenation | Gems from mine stones |
+| Fragments of the Past | Finds from artifact spots |
+| Crop Order | Extra crops when harvesting |
+| The Strong Stuff | Extra crops when harvesting |
+| Island Ingredients | Extra crops when harvesting |
+| Aquatic Overpopulation | Fishing |
+| Biome Balance | Fishing |
+| Tropical Fish | Fishing |
+| Cave Patrol | The monsters you were asked to hunt |
+| Robin's Resource Rush | Wood |
 
-> Some boosts are still being added. This is an early version.
+### 🪙 Mr. Qi's special orders
+
+| Quest | What gets a boost |
+| --- | --- |
+| Qi's Crop | Extra Qi Fruit when harvesting |
+| Extended Family | Fishing |
+
+### 📌 Help Wanted board
+
+| Quest type | What gets a boost |
+| --- | --- |
+| Gathering | Wood |
+| Slay monsters | The monsters you were asked to hunt |
+| Fishing | Fishing |
+| Item delivery | The fish, gems, forage or crops you were asked for |
+
+### 🔜 Coming soon
+
+These quests are recognised, but their boosts are not in yet: Pierre's Prime Produce, Robin's Project, Four Precious Stones, stone for Robin's Resource Rush, ore gathering, and Qi bean drops.
 
 ## 📦 Install
 
