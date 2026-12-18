@@ -1,0 +1,18 @@
+# Build output
+bin/
+obj/
+
+# Release zips are built from the source
+*.zip
+
+# Local files the mod writes while you play
+config.json
+stats.json
+
+# macOS and editor files
+.DS_Store
+.vs/
+.vscode/
+.idea/
+*.swp
+*~
