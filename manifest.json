@@ -1,0 +1,16 @@
+{
+  "Name": "Farmer's Lucky Break",
+  "Author": "Dani Quintana",
+  "Version": "0.1.0",
+  "Description": "Raises the odds of finding what an active quest asks for, only while that quest is active.",
+  "UniqueID": "DaniQuintana.FarmersLuckyBreak",
+  "EntryDll": "FarmersLuckyBreak.dll",
+  "MinimumApiVersion": "4.0.0",
+  "Dependencies": [
+    {
+      "UniqueID": "spacechase0.GenericModConfigMenu",
+      "IsRequired": false
+    }
+  ],
+  "UpdateKeys": []
+}
