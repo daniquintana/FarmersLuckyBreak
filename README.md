@@ -23,7 +23,7 @@
 
 Farmer's Lucky Break is a gameplay mod for [Stardew Valley](https://www.stardewvalley.net/). While you have a **timed quest** active, it gently raises the odds of getting what that quest asks for, and **only then**.
 
-No quest, no boost. Story quests are never touched. Nothing is ever guaranteed, so the boosts nudge your odds and never replace the grind. The goal is to make perfecting the game a little kinder.
+Story quests are left alone, and nothing is ever guaranteed. The boosts just improve your odds, so perfecting the game feels a little kinder.
 
 When a boost turns on, a small pop-up appears in the corner of your screen so you know it's active.
 
