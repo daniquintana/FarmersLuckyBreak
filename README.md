@@ -25,9 +25,9 @@ Farmer's Lucky Break is a gameplay mod for [Stardew Valley](https://www.stardewv
 
 Story quests are left alone, and nothing is ever guaranteed. The boosts just improve your odds, so perfecting the game feels a little kinder.
 
-When a boost turns on, a small pop-up appears in the corner of your screen so you know it's active.
+A small pop-up appears in the corner of the screen so the player knows a boost is active.
 
-If two active quests would change the same chance, the stronger one applies and the boosts never stack.
+If two active quests change the same chance, the stronger one applies and the boosts do not stack.
 
 ## 📋 Quests that get a boost
 
