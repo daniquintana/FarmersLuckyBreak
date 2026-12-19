@@ -57,6 +57,7 @@ If two active quests change the same chance, the stronger one applies and the bo
 | --- | --- |
 | Qi's Crop | Extra Qi Fruit when harvesting |
 | Extended Family | Fishing |
+| Four Precious Stones | Prismatic Shards (coming in a later version) |
 
 ### 📌 Help Wanted board
 
@@ -69,7 +70,7 @@ If two active quests change the same chance, the stronger one applies and the bo
 
 ### 🔜 Coming soon
 
-These quests are recognised, but their boosts are not in yet: Pierre's Prime Produce, Robin's Project, Four Precious Stones, stone for Robin's Resource Rush, ore gathering, and Qi bean drops.
+These quests are recognised, but their boosts are not in yet: Pierre's Prime Produce, Robin's Project, stone for Robin's Resource Rush, ore gathering, and Qi bean drops.
 
 ## 📦 Install
 
