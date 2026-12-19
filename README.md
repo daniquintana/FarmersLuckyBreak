@@ -57,7 +57,7 @@ If two active quests change the same chance, the stronger one applies and the bo
 | --- | --- |
 | Qi's Crop | Extra Qi Fruit when harvesting |
 | Extended Family | Fishing |
-| Four Precious Stones | Prismatic Shards (coming in a later version) |
+| Four Precious Stones | Prismatic Shards from Iridium Nodes and Mystic Stones |
 
 ### 📌 Help Wanted board
 

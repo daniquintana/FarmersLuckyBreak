@@ -83,6 +83,13 @@ namespace FarmersLuckyBreak
                 harmony.Patch(method, transpiler: new HarmonyMethod(typeof(Patches), nameof(PopulateLevelTranspiler)));
             });
 
+            // Prismatic Shards: Iridium Nodes 3.5% -> 5% and Mystic Stones 25% -> 35%.
+            TryPatch("prismatic shards", () =>
+            {
+                MethodInfo method = AccessTools.Method(typeof(GameLocation), "breakStone");
+                harmony.Patch(method, postfix: new HarmonyMethod(typeof(Patches), nameof(StonePostfix)));
+            });
+
             // Wood: +0.20 on the wood multiplier.
             TryPatch("wood", () =>
             {
@@ -278,6 +285,49 @@ namespace FarmersLuckyBreak
             {
                 if (entered)
                     Busy = false;
+            }
+        }
+
+        // ---------- Prismatic Shards ----------
+
+        /// <summary>
+        /// After a stone breaks, give a small extra chance of a Prismatic Shard so the total chance
+        /// reaches the boosted number. Iridium Node 3.5% -> 5%, Mystic Stone 25% -> 35%.
+        /// </summary>
+        public static void StonePostfix(GameLocation __instance, string __0, int __1, int __2, Farmer __3)
+        {
+            try
+            {
+                if (!Tracker.IsActive(BoostKind.PrismaticShards))
+                    return;
+
+                double extra;
+                string label;
+                if (__0 == "765")        // Iridium Node
+                {
+                    extra = (0.05 - 0.035) / (1 - 0.035);
+                    label = "iridium_node";
+                }
+                else if (__0 == "46")    // Mystic Stone
+                {
+                    extra = (0.35 - 0.25) / (1 - 0.25);
+                    label = "mystic_stone";
+                }
+                else
+                {
+                    return;
+                }
+
+                Stats.Add($"shards.{label}_broken_while_active");
+                if (Game1.random.NextDouble() >= extra)
+                    return;
+
+                Game1.createObjectDebris("(O)74", __1, __2, __3.UniqueMultiplayerID, __instance);
+                Stats.Add($"shards.{label}_extra_shard");
+            }
+            catch (Exception ex)
+            {
+                Monitor.Log($"Prismatic Shard boost failed: {ex}", LogLevel.Error);
             }
         }
 
