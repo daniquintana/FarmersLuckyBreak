@@ -91,20 +91,6 @@ After the first launch, a `config.json` appears in the mod folder.
 | `ShowPopups` | Shows or hides the corner pop-ups |
 | `Boosts` | Turns each kind of boost on or off |
 
-## 🧪 Beta note
-
-The beta builds write a small `stats.json` file into the mod folder. It only holds counts of what the boosts did and in-game dates, with nothing personal in it. It exists so the boosts can be tuned fairly, and it will be switched off for the final release.
-
-## 🛠️ Building from source
-
-You need the [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) and a Stardew Valley install with SMAPI.
-
-```
-dotnet build
-```
-
-The build uses [Pathoschild.Stardew.ModBuildConfig](https://www.nuget.org/packages/Pathoschild.Stardew.ModBuildConfig), which copies the mod into your game's `Mods` folder and makes a release zip.
-
 ## 💛 Credits
 
 Made by Dani Quintana. Thanks to ConcernedApe for the game, and to the SMAPI team for making modding possible.
