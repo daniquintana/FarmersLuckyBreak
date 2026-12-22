@@ -64,14 +64,16 @@ If two active quests change the same chance, the stronger one applies and the bo
 
 | Quest type | What gets a boost |
 | --- | --- |
-| Gathering | Wood, stone, copper, iron or gold ore |
+| Gathering | Wood or stone |
 | Slay monsters | The monsters you were asked to hunt |
 | Fishing | Fishing |
 | Item delivery | The fish, gems, forage or crops you were asked for |
 
 ### 🔜 Not boosted yet
 
-Pierre's Prime Produce.
+- Pierre's Prime Produce
+- Clint's ore gathering (Help Wanted)
+- Qi's Crop (finding the Qi Beans)
 
 ## 📦 Install
 
