@@ -1,12 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
+using System.Text.RegularExpressions;
 using StardewModdingAPI;
 using StardewModdingAPI.Events;
 using StardewValley;
 using StardewValley.GameData.Crops;
 using StardewValley.GameData.GarbageCans;
 using StardewValley.GameData.Locations;
+using StardewValley.GameData.WildTrees;
 
 namespace FarmersLuckyBreak
 {
@@ -24,7 +27,8 @@ namespace FarmersLuckyBreak
             "Data/Locations",
             "Data/GarbageCans",
             "Data/Monsters",
-            "Data/Crops"
+            "Data/Crops",
+            "Data/WildTrees"
         };
 
         private readonly QuestTracker tracker;
@@ -51,6 +55,8 @@ namespace FarmersLuckyBreak
                 e.Edit(this.EditMonsters, AssetEditPriority.Late);
             else if (e.NameWithoutLocale.IsEquivalentTo("Data/Crops"))
                 e.Edit(this.EditCrops, AssetEditPriority.Late);
+            else if (e.NameWithoutLocale.IsEquivalentTo("Data/WildTrees"))
+                e.Edit(this.EditWildTrees, AssetEditPriority.Late);
         }
 
         // ---------- Data/Locations: forage chances and Gunther's artifact spots ----------
@@ -90,11 +96,69 @@ namespace FarmersLuckyBreak
 
         private void EditGarbageCans(IAssetData asset)
         {
-            if (!this.tracker.IsActive(BoostKind.Trash))
+            bool trash = this.tracker.IsActive(BoostKind.Trash);
+            bool qi = this.tracker.IsActive(BoostKind.QiBeans);
+            if (!trash && !qi)
                 return;
 
             GarbageCanData data = asset.GetData<GarbageCanData>();
-            data.DefaultBaseChance = (float)Raise(data.DefaultBaseChance, 0.10); // 20% -> 30%
+
+            if (trash)
+                data.DefaultBaseChance = (float)Raise(data.DefaultBaseChance, 0.10); // 20% -> 30%
+
+            if (qi)
+            {
+                // Qi's Crop: the Qi Bean roll in the garbage cans goes up by half (25% -> 37.5%).
+                BoostQiBeans(data.BeforeAll);
+                BoostQiBeans(data.AfterAll);
+                if (data.GarbageCans != null)
+                {
+                    foreach (GarbageCanEntryData entry in data.GarbageCans.Values)
+                        BoostQiBeans(entry.Items);
+                }
+            }
+        }
+
+        private static readonly Regex QiRoll = new(@"(DROP_QI_BEANS\s*,\s*RANDOM\s+)([0-9]*\.?[0-9]+)", RegexOptions.IgnoreCase);
+
+        private static void BoostQiBeans(List<GarbageCanItemData>? items)
+        {
+            if (items == null)
+                return;
+
+            foreach (GarbageCanItemData item in items)
+            {
+                if (item.Condition == null || !item.Condition.Contains("DROP_QI_BEANS", StringComparison.OrdinalIgnoreCase))
+                    continue;
+
+                item.Condition = QiRoll.Replace(item.Condition, m =>
+                {
+                    double chance = double.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture);
+                    return m.Groups[1].Value + Math.Min(0.75, chance * 1.5).ToString("0.###", CultureInfo.InvariantCulture);
+                });
+            }
+        }
+
+        // ---------- Data/WildTrees: Robin's Project ----------
+
+        private void EditWildTrees(IAssetData asset)
+        {
+            if (!this.tracker.IsActive(BoostKind.Hardwood))
+                return;
+
+            // Mahogany and Mystic trees give 7-11 hardwood, with the boost 8-11.
+            var trees = asset.AsDictionary<string, WildTreeData>().Data;
+            foreach (WildTreeData tree in trees.Values)
+            {
+                if (tree.ChopItems == null)
+                    continue;
+
+                foreach (WildTreeChopItemData item in tree.ChopItems)
+                {
+                    if (item.ItemId == "(O)709" && item.ForStump == false && item.MinStack == 7)
+                        item.MinStack = 8;
+                }
+            }
         }
 
         // ---------- Data/Monsters: bug meat and bone fragment drops ----------
@@ -115,6 +179,59 @@ namespace FarmersLuckyBreak
                 RaiseDrop(monsters, "Skeleton", "881", 0.05);   // Bone Fragments 50/40/20 -> 55/45/25
                 RaiseDrop(monsters, "Lava Lurk", "881", 0.05);
             }
+
+            // Ore (Clint): every ore roll of these monsters goes up by half (10% -> 15%, Ghost gold 20% -> 30%, Dust Spirit coal 50% -> 75%).
+            if (this.tracker.WantsOre("(O)378"))
+            {
+                foreach (string name in new[] { "Metal Head", "Hot Head", "Spiker" })
+                    ScaleDrop(monsters, name, "378", 1.5);
+            }
+
+            if (this.tracker.WantsOre("(O)380"))
+            {
+                foreach (string name in new[] { "Metal Head", "Hot Head", "Spiker", "Stone Golem" })
+                    ScaleDrop(monsters, name, "380", 1.5);
+            }
+
+            if (this.tracker.WantsOre("(O)384"))
+                ScaleDrop(monsters, "Ghost", "-6", 1.5); // "-6" is gold ore in the old drop lists
+
+            if (this.tracker.WantsOre("(O)382"))
+            {
+                foreach (string name in monsters.Keys.ToList())
+                {
+                    ScaleDrop(monsters, name, "382", 1.5, 0.5);
+                    ScaleDrop(monsters, name, "-4", 1.5, 0.5); // "-4" is coal in the old drop lists
+                }
+            }
+        }
+
+        /// <summary>Multiply every chance of one item in a monster's drop list.</summary>
+        private static void ScaleDrop(IDictionary<string, string> monsters, string monster, string itemId, double factor, double maxOriginal = 1.0)
+        {
+            if (!monsters.TryGetValue(monster, out string? raw))
+                return;
+
+            string[] fields = raw.Split('/');
+            if (fields.Length <= 6)
+                return;
+
+            string[] tokens = fields[6].Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            bool changed = false;
+            for (int i = 0; i + 1 < tokens.Length; i += 2)
+            {
+                if (tokens[i] == itemId && double.TryParse(tokens[i + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out double chance) && chance <= maxOriginal)
+                {
+                    tokens[i + 1] = Math.Max(chance, Math.Min(MaxChance, chance * factor)).ToString("0.###", CultureInfo.InvariantCulture);
+                    changed = true;
+                }
+            }
+
+            if (!changed)
+                return;
+
+            fields[6] = string.Join(" ", tokens);
+            monsters[monster] = string.Join("/", fields);
         }
 
         private static void RaiseDrop(IDictionary<string, string> monsters, string monster, string itemId, double bonus)

@@ -315,6 +315,13 @@ namespace FarmersLuckyBreak
             return this.IsActive(kind) && this.sources.Any(s => s.Kinds.Contains(kind) && s.Wants(item));
         }
 
+        /// <summary>True while an active ore quest (Clint) asks for this ore, like "(O)378" for copper.</summary>
+        public bool WantsOre(string qualifiedItemId)
+        {
+            return this.config.IsAllowed(BoostKind.Ore)
+                && this.sources.Any(s => s.Kinds.Contains(BoostKind.Ore) && s.ItemId == qualifiedItemId);
+        }
+
         /// <summary>Active quests that ask for a monster swap (allowed boosts only).</summary>
         public List<QuestSource> MonsterSources()
         {

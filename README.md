@@ -49,14 +49,15 @@ If two active quests change the same chance, the stronger one applies and the bo
 | Biome Balance | Fishing |
 | Tropical Fish | Fishing |
 | Cave Patrol | The monsters you were asked to hunt |
-| Robin's Project | Hardwood |
+| Pierre's Prime Produce | Gold quality crops |
+| Robin's Project | Hardwood from mahogany trees, brown-green slimes and Mines barrels |
 | Robin's Resource Rush | Wood or stone |
 
 ### 🪙 Mr. Qi's special orders
 
 | Quest | What gets a boost |
 | --- | --- |
-| Qi's Crop | Extra Qi Fruit when harvesting |
+| Qi's Crop | Qi Beans from rocks, trees, trash cans, monsters, barrels, fishing treasure and Volcano chests, and extra Qi Fruit when harvesting |
 | Extended Family | Fishing |
 | Four Precious Stones | Prismatic Shards from Iridium Nodes and Mystic Stones |
 
@@ -64,16 +65,10 @@ If two active quests change the same chance, the stronger one applies and the bo
 
 | Quest type | What gets a boost |
 | --- | --- |
-| Gathering | Wood or stone |
+| Gathering | Wood, stone or ore |
 | Slay monsters | The monsters you were asked to hunt |
 | Fishing | Fishing |
 | Item delivery | The fish, gems, forage or crops you were asked for |
-
-### 🔜 Not boosted yet
-
-- Pierre's Prime Produce
-- Clint's ore gathering (Help Wanted)
-- Qi's Crop (finding the Qi Beans)
 
 ## 📦 Install
 
