@@ -1,6 +1,6 @@
 # How Farmer's Lucky Break raises the odds
 
-Every boost works only while its quest is active. Chances go up by a few points, or by half for ore, and no boost ever makes anything certain. Data-based chances are capped at 95%.
+Every boost works only while its quest is active.
 
 If two active quests would change the same chance, the stronger one applies and the boosts do not stack.
 
