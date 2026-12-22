@@ -70,6 +70,8 @@ If two active quests change the same chance, the stronger one applies and the bo
 | Fishing | Fishing |
 | Item delivery | The fish, gems, forage or crops you were asked for |
 
+To see how each boost works, check [How it works](HOW_IT_WORKS.md).
+
 ## 📦 Install
 
 1. Install [SMAPI](https://smapi.io/).
