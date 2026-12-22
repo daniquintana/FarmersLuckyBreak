@@ -83,6 +83,30 @@ namespace FarmersLuckyBreak
                 harmony.Patch(method, transpiler: new HarmonyMethod(typeof(Patches), nameof(PopulateLevelTranspiler)));
             });
 
+            // Stone: boulders in the Mines 0.5% -> 0.75%.
+            TryPatch("mine boulders", () =>
+            {
+                MethodInfo method = AccessTools.Method(typeof(MineShaft), "populateLevel");
+                harmony.Patch(method, transpiler: new HarmonyMethod(typeof(Patches), nameof(BoulderTranspiler)));
+            });
+
+            // Hardwood: about 20% more from stumps, logs and mahogany trees.
+            TryPatch("hardwood", () =>
+            {
+                int patched = 0;
+                foreach (MethodInfo method in AccessTools.GetDeclaredMethods(typeof(Game1)))
+                {
+                    if (method.Name != "createMultipleObjectDebris" || method.GetParameters().Length < 4)
+                        continue;
+
+                    harmony.Patch(method, prefix: new HarmonyMethod(typeof(Patches), nameof(HardwoodPrefix)));
+                    patched++;
+                }
+
+                if (patched == 0)
+                    throw new InvalidOperationException("createMultipleObjectDebris was not found");
+            });
+
             // Prismatic Shards: Iridium Nodes 3.5% -> 5% and Mystic Stones 25% -> 35%.
             TryPatch("prismatic shards", () =>
             {
@@ -331,6 +355,29 @@ namespace FarmersLuckyBreak
             }
         }
 
+        // ---------- Hardwood ----------
+
+        public static void HardwoodPrefix(string __0, ref int __3)
+        {
+            try
+            {
+                if (__0 != "(O)709" || __3 <= 0 || !Tracker.IsActive(BoostKind.Hardwood))
+                    return;
+
+                int added = (int)Math.Round(__3 * 0.20);
+                if (added < 1 && Game1.random.NextDouble() < __3 * 0.20)
+                    added = 1;
+
+                __3 += added;
+                Stats.Add("hardwood.drops_boosted");
+                Stats.Add("hardwood.added", added);
+            }
+            catch (Exception ex)
+            {
+                Monitor.Log($"Hardwood boost failed: {ex}", LogLevel.Error);
+            }
+        }
+
         // ---------- Wood ----------
 
         public static void WoodDebrisPrefix(int debrisType, ref int numberOfChunks)
@@ -373,6 +420,15 @@ namespace FarmersLuckyBreak
             return 0.018;
         }
 
+        public static double BoulderChance()
+        {
+            if (!Tracker.IsActive(BoostKind.Stone))
+                return 0.005;
+
+            Stats.Add("stone.boulder_rolls_boosted");
+            return 0.0075;
+        }
+
         public static IEnumerable<CodeInstruction> GhostTranspiler(IEnumerable<CodeInstruction> instructions)
         {
             return ReplaceDouble(instructions, 0.095, nameof(EctoplasmChance), "ghost drop");
@@ -381,6 +437,11 @@ namespace FarmersLuckyBreak
         public static IEnumerable<CodeInstruction> PopulateLevelTranspiler(IEnumerable<CodeInstruction> instructions)
         {
             return ReplaceDouble(instructions, 0.012, nameof(PrismaticSlimeChance), "prismatic slime");
+        }
+
+        public static IEnumerable<CodeInstruction> BoulderTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            return ReplaceDouble(instructions, 0.005, nameof(BoulderChance), "mine boulder");
         }
 
         /// <summary>

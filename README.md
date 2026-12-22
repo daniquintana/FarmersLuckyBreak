@@ -49,7 +49,8 @@ If two active quests change the same chance, the stronger one applies and the bo
 | Biome Balance | Fishing |
 | Tropical Fish | Fishing |
 | Cave Patrol | The monsters you were asked to hunt |
-| Robin's Resource Rush | Wood |
+| Robin's Project | Hardwood |
+| Robin's Resource Rush | Wood or stone |
 
 ### 🪙 Mr. Qi's special orders
 
@@ -63,14 +64,14 @@ If two active quests change the same chance, the stronger one applies and the bo
 
 | Quest type | What gets a boost |
 | --- | --- |
-| Gathering | Wood |
+| Gathering | Wood or stone |
 | Slay monsters | The monsters you were asked to hunt |
 | Fishing | Fishing |
 | Item delivery | The fish, gems, forage or crops you were asked for |
 
 ### 🔜 Not boosted yet
 
-Pierre's Prime Produce and Robin's Project. See [how it works](HOW_IT_WORKS.md) for the exact changes to each quest and what is still missing.
+Pierre's Prime Produce, ore gathering and Qi bean drops. See [how it works](HOW_IT_WORKS.md) for the exact changes to each quest.
 
 ## 📦 Install
 

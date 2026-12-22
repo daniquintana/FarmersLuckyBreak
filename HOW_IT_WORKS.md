@@ -18,7 +18,8 @@ If two active quests would change the same chance, the stronger one applies and 
 | Crop Order, The Strong Stuff, Island Ingredients | Chance of an extra harvest goes up by 10 points for the crops you were asked for |
 | Aquatic Overpopulation, Biome Balance, Tropical Fish | Each catch gets up to 2 extra tries at rolling a fish you were asked for |
 | Cave Patrol | About 1 in 5 of the other monsters in the Mines turn into one you were asked to hunt |
-| Robin's Resource Rush | About 20% more wood from trees and debris when it asks for wood |
+| Robin's Project | About 20% more hardwood from large stumps, large logs and mahogany trees |
+| Robin's Resource Rush | About 20% more wood when it asks for wood, or boulders in the Mines 0.5% to 0.75% when it asks for stone |
 
 ## Mr. Qi's special orders
 
@@ -33,6 +34,7 @@ If two active quests would change the same chance, the stronger one applies and 
 | Quest type | What changes |
 | --- | --- |
 | Gathering (wood from Robin) | About 20% more wood from trees and debris |
+| Gathering (stone from Robin) | Boulders in the Mines 0.5% to 0.75% |
 | Slay monsters | About 1 in 5 of the other monsters in the Mines turn into the one you were asked to hunt |
 | Fishing | Each catch gets up to 2 extra tries at rolling the fish you were asked for |
 | Item delivery, fish | Same extra tries on the fish |
@@ -45,7 +47,5 @@ If two active quests would change the same chance, the stronger one applies and 
 These quests are recognised, but nothing changes for them yet.
 
 - **Pierre's Prime Produce** (crop quality).
-- **Robin's Project** (hardwood).
-- **Stone** for Robin's Resource Rush and for Robin's Help Wanted gathering.
 - **Ore** for Clint's Help Wanted gathering.
 - **Qi Beans.** Qi's Crop only boosts the harvest of Qi Fruit. Finding the Qi Beans in rocks, trees, trash cans, artifact spots and monsters is not boosted yet.
