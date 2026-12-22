@@ -71,7 +71,7 @@ If two active quests change the same chance, the stronger one applies and the bo
 
 ### 🔜 Not boosted yet
 
-Pierre's Prime Produce, coal gathering and Qi bean drops. See [how it works](HOW_IT_WORKS.md) for the exact changes to each quest.
+Pierre's Prime Produce.
 
 ## 📦 Install
 
