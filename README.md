@@ -5,14 +5,14 @@
 </p>
 
 <p align="center">
-  <img alt="Version 0.1.0-beta.1" src="https://img.shields.io/badge/version-0.1.0--beta.1-e0a526?style=flat-square">
+  <img alt="Version 0.1.0-beta.2" src="https://img.shields.io/badge/version-0.1.0--beta.2-e0a526?style=flat-square">
   <img alt="Stardew Valley 1.6" src="https://img.shields.io/badge/Stardew%20Valley-1.6-5a8f3d?style=flat-square">
   <img alt="SMAPI 4" src="https://img.shields.io/badge/SMAPI-4.0%2B-3b82c4?style=flat-square">
 </p>
 
 | | |
 | --- | --- |
-| **Current version** | 0.1.0-beta.1 |
+| **Current version** | 0.1.0-beta.2 |
 | **Nexus Mods** | Coming soon |
 | **Requires** | [SMAPI](https://smapi.io/) |
 | **Optional** | [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) |
