@@ -68,9 +68,9 @@ If two active quests change the same chance, the stronger one applies and the bo
 | Fishing | Fishing |
 | Item delivery | The fish, gems, forage or crops you were asked for |
 
-### 🔜 Coming soon
+### 🔜 Not boosted yet
 
-These quests are recognised, but their boosts are not in yet: Pierre's Prime Produce, Robin's Project, stone for Robin's Resource Rush, ore gathering, and Qi bean drops.
+Pierre's Prime Produce and Robin's Project. See [how it works](HOW_IT_WORKS.md) for the exact changes to each quest and what is still missing.
 
 ## 📦 Install
 
