@@ -35,6 +35,7 @@ If two active quests would change the same chance, the stronger one applies and 
 | --- | --- |
 | Gathering (wood from Robin) | About 20% more wood from trees and debris |
 | Gathering (stone from Robin) | Boulders in the Mines 0.5% to 0.75% |
+| Gathering (ore from Clint) | Copper, iron and gold nodes have a 50% chance of 1 extra ore, about 1.5 times the ore |
 | Slay monsters | About 1 in 5 of the other monsters in the Mines turn into the one you were asked to hunt |
 | Fishing | Each catch gets up to 2 extra tries at rolling the fish you were asked for |
 | Item delivery, fish | Same extra tries on the fish |
@@ -47,5 +48,5 @@ If two active quests would change the same chance, the stronger one applies and 
 These quests are recognised, but nothing changes for them yet.
 
 - **Pierre's Prime Produce** (crop quality).
-- **Ore** for Clint's Help Wanted gathering.
+- **Coal** for Clint's Help Wanted gathering.
 - **Qi Beans.** Qi's Crop only boosts the harvest of Qi Fruit. Finding the Qi Beans in rocks, trees, trash cans, artifact spots and monsters is not boosted yet.

@@ -107,6 +107,13 @@ namespace FarmersLuckyBreak
                     throw new InvalidOperationException("createMultipleObjectDebris was not found");
             });
 
+            // Ore: 50% chance of 1 extra ore (about 1.5 times the ore) from copper, iron and gold nodes.
+            TryPatch("ore", () =>
+            {
+                MethodInfo method = AccessTools.Method(typeof(GameLocation), "breakStone");
+                harmony.Patch(method, postfix: new HarmonyMethod(typeof(Patches), nameof(OrePostfix)));
+            });
+
             // Prismatic Shards: Iridium Nodes 3.5% -> 5% and Mystic Stones 25% -> 35%.
             TryPatch("prismatic shards", () =>
             {
@@ -309,6 +316,43 @@ namespace FarmersLuckyBreak
             {
                 if (entered)
                     Busy = false;
+            }
+        }
+
+        // ---------- Ore ----------
+
+        // Ore node stone id -> the ore it gives
+        private static readonly Dictionary<string, string> OreNodeToItem = new()
+        {
+            { "751", "(O)378" },   // Copper Node -> Copper Ore
+            { "290", "(O)380" },   // Iron Node -> Iron Ore
+            { "764", "(O)384" }    // Gold Node -> Gold Ore
+        };
+
+        /// <summary>
+        /// After an ore node breaks, a 50% chance of 1 extra ore of the same kind, only when
+        /// the Help Wanted quest asks for that ore. That is about 1.5 times the ore.
+        /// </summary>
+        public static void OrePostfix(GameLocation __instance, string __0, int __1, int __2, Farmer __3)
+        {
+            try
+            {
+                if (!Tracker.IsActive(BoostKind.Ore) || !OreNodeToItem.TryGetValue(__0, out string? oreId))
+                    return;
+
+                if (!Tracker.WantsItem(BoostKind.Ore, ItemRegistry.Create(oreId)))
+                    return;
+
+                Stats.Add("ore.nodes_broken_while_active");
+                if (Game1.random.NextDouble() >= 0.5)
+                    return;
+
+                Game1.createObjectDebris(oreId, __1, __2, __3.UniqueMultiplayerID, __instance);
+                Stats.Add("ore.extra_ore");
+            }
+            catch (Exception ex)
+            {
+                Monitor.Log($"Ore boost failed: {ex}", LogLevel.Error);
             }
         }
 
