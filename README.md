@@ -1,7 +1,5 @@
-<h1 align="center">🍀 Farmer's Lucky Break</h1>
-
 <p align="center">
-  <em>A little luck, right when a quest needs it.</em>
+  <img alt="Farmer's Lucky Break" src="art/FarmersLuckyBreak-Banner.png">
 </p>
 
 <p align="center">
