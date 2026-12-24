@@ -36,25 +36,10 @@ If two active quests would change the same chance, the stronger one applies and 
 | --- | --- |
 | Gathering (wood from Robin) | About 20% more wood from trees and debris |
 | Gathering (stone from Robin) | Boulders in the Mines 0.5% to 0.75% |
-| Gathering (ore from Clint) | Every chance of the ore goes up by half. See the ore table below |
+| Gathering (ore from Clint) | The ore you were asked for gets every one of these chances multiplied by 1.5:<br>• Mines floors 1 to 39 (copper), 41 to 79 (iron), 81 to 119 (gold): a stone becoming a node 2.9% to 4.4%<br>• Quarry: new nodes each night go up by half, copper 8% to 12%, iron 3.9% to 5.9%, gold 1.3% to 2%, coal 7.5% to 11.3%<br>• Volcano Dungeon: copper, iron, gold and coal nodes per tile go up by half<br>• Plain rocks in the Mines: chance of dropping ore 5% to 7.5% (coal alongside 25% to 37.5%)<br>• Metal Heads, Hot Heads and Spikers: each copper and iron roll 10% to 15%. Stone Golems: iron 10% to 15%<br>• Ghosts: gold ore 20% to 30%<br>• Copper Slimes in the Quarry Mine: another copper ore 33% to 43%<br>• Coal: Dust Spirits 50% to 75%, other monsters 10% to 15%, Quarry Mine coal nodes 9% to 13.5% |
 | Slay monsters | About 1 in 5 of the other monsters in the Mines turn into the one you were asked to hunt |
 | Fishing | Each catch gets up to 2 extra tries at rolling the fish you were asked for |
 | Item delivery, fish | Same extra tries on the fish |
 | Item delivery, gems | Same extra tries on the gem nodes |
 | Item delivery, forage | The forage item's spawn chance goes up by 10 points |
 | Item delivery, crops | Chance of an extra harvest goes up by 10 points |
-
-## Ore from Clint
-
-The ore you were asked for gets every one of these chances multiplied by 1.5.
-
-| Where | What changes |
-| --- | --- |
-| Mines floors 1 to 39 (copper), 41 to 79 (iron), 81 to 119 (gold) | A stone becoming a node 2.9% to 4.4% |
-| Quarry | New nodes each night go up by half: copper 8% to 12%, iron 3.9% to 5.9%, gold 1.3% to 2%, coal 7.5% to 11.3% |
-| Volcano Dungeon | Copper, iron, gold and coal nodes per tile go up by half |
-| Plain rocks in the Mines | Chance of dropping ore 5% to 7.5% (coal alongside 25% to 37.5%) |
-| Metal Heads, Hot Heads, Spikers | Each copper and iron roll 10% to 15%. Stone Golems iron 10% to 15% |
-| Ghosts | Gold ore 20% to 30% |
-| Copper Slimes in the Quarry Mine | Another copper ore 33% to 43% |
-| Coal | Dust Spirits 50% to 75%, other monsters 10% to 15%, Quarry Mine coal nodes 9% to 13.5% |
