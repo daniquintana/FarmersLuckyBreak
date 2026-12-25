@@ -3,7 +3,7 @@
   <PropertyGroup>
     <AssemblyName>FarmersLuckyBreak</AssemblyName>
     <RootNamespace>FarmersLuckyBreak</RootNamespace>
-    <Version>0.1.0-beta.2</Version>
+    <Version>0.1.0</Version>
     <TargetFramework>net6.0</TargetFramework>
     <LangVersion>Latest</LangVersion>
     <Nullable>enable</Nullable>

@@ -16,9 +16,9 @@ namespace FarmersLuckyBreak
 
         /// <summary>
         /// Write counts of what the boosts do to stats.json in the mod folder (testing only, no personal data).
-        /// On in this beta. Set to false for the final release.
+        /// Off by default.
         /// </summary>
-        public bool LogStats { get; set; } = true;
+        public bool LogStats { get; set; } = false;
 
         /// <summary>One checkbox per boost kind.</summary>
         public Dictionary<BoostKind, bool> Boosts { get; set; } = new();
