@@ -26,7 +26,7 @@ If two active quests would change the same chance, the stronger one applies and 
 
 | Quest | What changes |
 | --- | --- |
-| Qi's Crop | Every Qi Bean chance goes up by half, capped at 75%. Chance of an extra Qi Fruit when harvesting goes up by 10 points |
+| Qi's Crop | Qi Bean chances go up by half, capped at 75%. Chance of an extra Qi Fruit when harvesting goes up by 10 points |
 | Four Precious Stones | Iridium Nodes drop a Prismatic Shard 5% of the time instead of 3.5%, and Mystic Stones 35% instead of 25% |
 | Extended Family | Each catch gets up to 2 extra tries at rolling a fish you were asked for |
 

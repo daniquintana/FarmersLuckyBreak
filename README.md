@@ -55,7 +55,7 @@ If two active quests change the same chance, the stronger one applies and the bo
 
 | Quest | What gets a boost |
 | --- | --- |
-| Qi's Crop | Qi Beans from rocks, trees, trash cans, monsters, barrels, fishing treasure and Volcano chests, and extra Qi Fruit when harvesting |
+| Qi's Crop | Qi Beans from rocks, chopping trees, trash cans, monsters, barrels and fishing treasure, and extra Qi Fruit when harvesting |
 | Extended Family | Fishing |
 | Four Precious Stones | Prismatic Shards from Iridium Nodes and Mystic Stones |
 

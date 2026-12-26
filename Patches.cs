@@ -154,8 +154,6 @@ namespace FarmersLuckyBreak
             });
 
             // Qi's Crop: every Qi Bean drop chance goes up by half.
-            TryPatch("Qi Beans from shaking trees", () =>
-                harmony.Patch(AccessTools.Method(typeof(Tree), nameof(Tree.shake)), transpiler: new HarmonyMethod(typeof(Patches), nameof(QiShakeTranspiler))));
             TryPatch("Qi Beans from felling trees", () =>
                 harmony.Patch(AccessTools.Method(typeof(Tree), "performTreeFall"), transpiler: new HarmonyMethod(typeof(Patches), nameof(QiFallTranspiler))));
             TryPatch("Qi Beans from stumps, logs and boulders", () =>
@@ -168,8 +166,6 @@ namespace FarmersLuckyBreak
                 harmony.Patch(AccessTools.Method(typeof(BreakableContainer), nameof(BreakableContainer.releaseContents)), transpiler: new HarmonyMethod(typeof(Patches), nameof(QiContainerTranspiler))));
             TryPatch("Qi Beans from fishing treasure", () =>
                 harmony.Patch(AccessTools.Method(typeof(FishingRod), nameof(FishingRod.openTreasureMenuEndFunction)), transpiler: new HarmonyMethod(typeof(Patches), nameof(QiTreasureTranspiler))));
-            TryPatch("Qi Beans from Volcano chests", () =>
-                harmony.Patch(AccessTools.Method(typeof(VolcanoDungeon), nameof(VolcanoDungeon.PopulateChest)), transpiler: new HarmonyMethod(typeof(Patches), nameof(QiVolcanoChestTranspiler))));
 
             // Prismatic Shards: Iridium Nodes 3.5% -> 5% and Mystic Stones 25% -> 35%.
             TryPatch("prismatic shards", () =>
@@ -697,9 +693,6 @@ namespace FarmersLuckyBreak
             return Math.Min(0.75, chance * 1.5);
         }
 
-        public static IEnumerable<CodeInstruction> QiShakeTranspiler(IEnumerable<CodeInstruction> instructions)
-            => WrapDouble(instructions, 0.5, nameof(QiChance), "Qi Beans from shaking trees", QiNear);
-
         public static IEnumerable<CodeInstruction> QiFallTranspiler(IEnumerable<CodeInstruction> instructions)
             => WrapDouble(instructions, 0.25, nameof(QiChance), "Qi Beans from felling trees", QiNear);
 
@@ -720,9 +713,6 @@ namespace FarmersLuckyBreak
 
         public static IEnumerable<CodeInstruction> QiTreasureTranspiler(IEnumerable<CodeInstruction> instructions)
             => WrapDouble(instructions, 0.33, nameof(QiChance), "Qi Beans from fishing treasure", QiNear);
-
-        public static IEnumerable<CodeInstruction> QiVolcanoChestTranspiler(IEnumerable<CodeInstruction> instructions)
-            => WrapDouble(instructions, 0.5, nameof(QiChance), "Qi Beans from Volcano chests", QiNear);
 
         // ---------- Wood ----------
 
