@@ -11,7 +11,7 @@
 | | |
 | --- | --- |
 | **Current version** | 0.1.0 |
-| **Nexus Mods** | Coming soon |
+| **Nexus Mods** | [Farmer's Lucky Break](https://www.nexusmods.com/stardewvalley/mods/57795) |
 | **Requires** | [SMAPI](https://smapi.io/) |
 | **Optional** | [Generic Mod Config Menu](https://www.nexusmods.com/stardewvalley/mods/5098) |
 
