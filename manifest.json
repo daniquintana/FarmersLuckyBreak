@@ -1,7 +1,7 @@
 {
   "Name": "Farmer's Lucky Break",
   "Author": "Dani Quintana",
-  "Version": "0.1.2",
+  "Version": "0.1.2-beta.4",
   "Description": "Raises the odds of finding what an active quest asks for, only while that quest is active.",
   "UniqueID": "DaniQuintana.FarmersLuckyBreak",
   "EntryDll": "FarmersLuckyBreak.dll",
@@ -12,5 +12,5 @@
       "IsRequired": false
     }
   ],
-  "UpdateKeys": [ "Nexus:57795" ]
+  "UpdateKeys": []
 }
