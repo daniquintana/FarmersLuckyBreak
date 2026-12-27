@@ -90,8 +90,12 @@ namespace FarmersLuckyBreak
         /// <summary>True when this quest wants the given monster.</summary>
         public bool WantsMonster(Monster monster)
         {
-            if (this.MonsterTargets.Contains(monster.Name))
-                return true;
+            // Quest targets can be part of a name ("Bat" also covers Frost Bat and Lava Bat).
+            foreach (string target in this.MonsterTargets)
+            {
+                if (target != "" && monster.Name.Contains(target, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
             if (this.Kinds.Contains(BoostKind.Bugs) && (monster is Bug || monster is Grub || monster is Fly))
                 return true;
             if (this.Kinds.Contains(BoostKind.Ghosts) && monster is Ghost)
